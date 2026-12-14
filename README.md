@@ -11,6 +11,7 @@ public/
   404.html      redireciona para /
   robots.txt    libera indexação e aponta o sitemap
   sitemap.xml
+  media-kit.pdf mídia kit baixado pelo botão da página
   img/          avatar e imagem de compartilhamento (Open Graph)
 ```
 
