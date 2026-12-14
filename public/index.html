@@ -179,7 +179,7 @@ footer a:hover{color:var(--clay-ink)}
 
   <nav class="stack" aria-label="Contato">
 
-    <a class="btn" href="https://wa.me/5554996530825?text=Oi%20J%C3%A9ssica%21%20Quero%20propor%20uma%20PARCERIA%20com%20voc%C3%AA.">
+    <a class="btn" data-clique="parceria" href="https://wa.me/5554996530825?text=Oi%20J%C3%A9ssica%21%20Quero%20propor%20uma%20PARCERIA%20com%20voc%C3%AA.">
       <div class="btn-body">
         <strong>Propor uma parceria</strong>
         <span>Marcas e permutas — respondo em até 48h</span>
@@ -187,7 +187,7 @@ footer a:hover{color:var(--clay-ink)}
       <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </a>
 
-    <a class="btn" href="https://wa.me/5554996530825?text=Oi%20J%C3%A9ssica%21%20Quero%20YOGA%20no%20meu%20evento.">
+    <a class="btn" data-clique="yoga" href="https://wa.me/5554996530825?text=Oi%20J%C3%A9ssica%21%20Quero%20YOGA%20no%20meu%20evento.">
       <div class="btn-body">
         <strong>Yoga no seu evento</strong>
         <span>Práticas guiadas para empresas, retiros e encontros</span>
@@ -195,7 +195,7 @@ footer a:hover{color:var(--clay-ink)}
       <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </a>
 
-    <a class="btn" href="/media-kit.pdf" download="midia-kit-jessica-cechin.pdf">
+    <a class="btn" data-clique="midia-kit" href="/media-kit.pdf" download="midia-kit-jessica-cechin.pdf">
       <div class="btn-body">
         <strong>Baixar o mídia kit</strong>
         <span>Números, público e formatos de publicidade</span>
@@ -208,7 +208,7 @@ footer a:hover{color:var(--clay-ink)}
   <p class="label">Também por aqui</p>
 
   <nav class="stack" aria-label="Destaques">
-    <a class="btn btn-feature" href="https://jessicasworks.notion.site/lojinha" target="_blank" rel="noopener noreferrer">
+    <a class="btn btn-feature" data-clique="indicacoes" href="https://jessicasworks.notion.site/lojinha" target="_blank" rel="noopener noreferrer">
       <div class="btn-body">
         <strong>Minhas indicações</strong>
         <span>Livros e coisas que eu realmente uso</span>
@@ -218,17 +218,24 @@ footer a:hover{color:var(--clay-ink)}
   </nav>
 
   <nav class="social" aria-label="Redes sociais">
-    <a href="https://www.instagram.com/jessica.cechin/" target="_blank" rel="noopener noreferrer">Instagram</a>
-    <a href="https://www.youtube.com/@jessica.cechin" target="_blank" rel="noopener noreferrer">YouTube</a>
-    <a href="https://jessicacechin.substack.com" target="_blank" rel="noopener noreferrer">Substack</a>
-    <a href="https://www.linkedin.com/in/jessicacechin/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-    <a href="https://github.com/cechinjessica" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a data-clique="instagram" href="https://www.instagram.com/jessica.cechin/" target="_blank" rel="noopener noreferrer">Instagram</a>
+    <a data-clique="youtube" href="https://www.youtube.com/@jessica.cechin" target="_blank" rel="noopener noreferrer">YouTube</a>
+    <a data-clique="substack" href="https://jessicacechin.substack.com" target="_blank" rel="noopener noreferrer">Substack</a>
+    <a data-clique="linkedin" href="https://www.linkedin.com/in/jessicacechin/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a data-clique="github" href="https://github.com/cechinjessica" target="_blank" rel="noopener noreferrer">GitHub</a>
   </nav>
 
   <footer>
-    <p>© 2026 <a href="https://jessicacechin.com" target="_blank" rel="noopener noreferrer">jessicacechin.com</a></p>
+    <p>© 2026 <a data-clique="site" href="https://jessicacechin.com" target="_blank" rel="noopener noreferrer">jessicacechin.com</a></p>
   </footer>
 
 </main>
+<script>
+// Conta os cliques nos botões (functions/clique.js).
+document.addEventListener('click', function (e) {
+  var a = e.target.closest('[data-clique]');
+  if (a && navigator.sendBeacon) navigator.sendBeacon('/clique', a.dataset.clique);
+});
+</script>
 </body>
 </html>

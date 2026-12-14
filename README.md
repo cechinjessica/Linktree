@@ -3,7 +3,7 @@
 Página de links do Instagram [@jessica.cechin](https://www.instagram.com/jessica.cechin/) —
 publicada em [linktree.jessicacechin.com](https://linktree.jessicacechin.com).
 
-HTML estático, sem build e sem JavaScript. Todo o site vive em `public/`:
+HTML estático, sem build. Todo o site vive em `public/`:
 
 ```
 public/
@@ -14,6 +14,12 @@ public/
   media-kit.pdf mídia kit baixado pelo botão da página
   img/          avatar e imagem de compartilhamento (Open Graph)
 ```
+
+A única parte dinâmica é a contagem de cliques: um script curto no fim da
+página manda o nome do botão para `functions/clique.js` (Cloudflare Pages
+Function), que soma no KV ligado ao projeto como `CLIQUES`. Para ver os números:
+painel da Cloudflare → Storage & Databases → KV → o namespace → chaves como
+`midia-kit` (total) e `midia-kit:2026-12` (no mês).
 
 Editar = abrir `public/index.html`. O deploy é automático: o CloudFlare Pages
 está conectado direto a este repositório e publica `public/` a cada push na
